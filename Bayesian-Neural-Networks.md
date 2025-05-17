@@ -42,6 +42,7 @@ Variational BNNs use a parametric distribution $q_\phi(\theta)$ to approximate t
 $$
 \mathcal{L}_{\text{ELBO}} = \mathbb{E}_{q_{\theta}} \left[ \log p(\mathcal{D} \mid \theta) \right] - \text{KL} \left[ q_{\theta} \,\|\, p(\theta) \right]
 $$
+
 This allows training with **gradient descent**, using reparameterization tricks.
 
 > 🔄 Training involves sampling weights from $q_\phi(\theta)$ instead of using fixed ones.
