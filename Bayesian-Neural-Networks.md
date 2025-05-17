@@ -39,11 +39,8 @@ Because exact inference is intractable, approximate methods are used:
 
 Variational BNNs use a parametric distribution $q_\phi(\theta)$ to approximate the true posterior $p(\theta\mid\mathcal{D})$, and optimize the Evidence Lower Bound (ELBO):
 
-$$
-\mathcal{L}_{\text{ELBO}}(\phi) = \mathbb{E}_{q_\phi(\theta)}[\log p(\mathcal{D} \mid \theta)] - \mathrm{KL}[q_\phi(\theta) \,\|\, p(\theta)]
-$$
 
-
+![alt text](images/elbo.png)
 
 
 This allows training with **gradient descent**, using reparameterization tricks.
