@@ -14,7 +14,7 @@ Traditional neural networks predict a single point value and do not account for 
 
 **BNNs aim to answer: _"How confident is the model?"_**
 
-> ✅ Instead of learning a single weight \( \theta \), BNNs learn a posterior distribution \( p(\theta \mid \mathcal{D}) \).
+> ✅ Instead of learning a single weight $\theta $, BNNs learn a posterior distribution \( p(\theta \mid \mathcal{D}) \).
 
 ---
 
