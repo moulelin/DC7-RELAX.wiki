@@ -41,7 +41,7 @@ Variational BNNs use a parametric distribution $q_\phi(\theta)$ to approximate t
 
 $$
 \(
-\mathcal{L}_{\text{ELBO}} = \mathbb{E}_{q_\phi(\theta)}[\log p(\mathcal{D}\mid\theta)] - \text{KL}[q_\phi(\theta)\,\|\,p(\theta)]
+\mathcal{L}_{\text{ELBO}} = \mathcal{E}_{q_\phi(\theta)}[\log p(\mathcal{D}\mid\theta)] - \text{KL}[q_\phi(\theta)\,\|\,p(\theta)]
 \)
 $$
 
