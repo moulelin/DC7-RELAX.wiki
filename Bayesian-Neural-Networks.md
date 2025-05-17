@@ -14,7 +14,7 @@ Traditional neural networks predict a single point value and do not account for 
 
 **BNNs aim to answer: _"How confident is the model?"_**
 
-> ✅ Instead of learning a single weight $ \theta $, BNNs learn a posterior distribution $ p(\theta \mid \mathcal{D}) $.
+> ✅ Instead of learning a single weight $\theta$, BNNs learn a posterior distribution $p(\theta\mid\mathcal{D})$.
 
 ---
 
@@ -23,7 +23,7 @@ Traditional neural networks predict a single point value and do not account for 
 A typical BNN places a prior over weights and updates it using Bayes' rule:
 
 $$
-p(\theta \mid \mathcal{D}) = \frac{p(\mathcal{D} \mid \theta) \cdot p(\theta)}{p(\mathcal{D})}
+p(\theta\mid\mathcal{D}) = \frac{p(\mathcal{D}\mid\theta)\cdot p(\theta)}{p(\mathcal{D})}
 $$
 
 Because exact inference is intractable, approximate methods are used:
@@ -37,15 +37,15 @@ Because exact inference is intractable, approximate methods are used:
 
 ## ⚙️ Variational BNNs
 
-Variational BNNs use a parametric distribution $ q_\phi(\theta) $ to approximate the true posterior $ p(\theta \mid \mathcal{D}) $, and optimize the Evidence Lower Bound (ELBO):
+Variational BNNs use a parametric distribution $q_\phi(\theta)$ to approximate the true posterior $p(\theta\mid\mathcal{D})$, and optimize the Evidence Lower Bound (ELBO):
 
 $$
-\mathcal{L}_{\text{ELBO}} = \mathbb{E}_{q_\phi(\theta)}[\log p(\mathcal{D} \mid \theta)] - \text{KL}[q_\phi(\theta) \| p(\theta)]
+\mathcal{L}_{\text{ELBO}} = \mathbb{E}_{q_\phi(\theta)}[\log p(\mathcal{D}\mid\theta)] - \text{KL}[q_\phi(\theta)\,\|\,p(\theta)]
 $$
 
 This allows training with **gradient descent**, using reparameterization tricks.
 
-> 🔄 Training involves sampling weights from $ q_\phi(\theta) $ instead of using fixed ones.
+> 🔄 Training involves sampling weights from $q_\phi(\theta)$ instead of using fixed ones.
 
 ---
 
@@ -54,7 +54,7 @@ This allows training with **gradient descent**, using reparameterization tricks.
 During inference, predictions are made by marginalizing over the posterior:
 
 $$
-p(y \mid x, \mathcal{D}) = \int p(y \mid x, \theta) \, p(\theta \mid \mathcal{D}) \, d\theta
+p(y\mid x,\mathcal{D}) = \int p(y\mid x,\theta)\,p(\theta\mid\mathcal{D})\,d\theta
 $$
 
 This is approximated by Monte Carlo sampling:
